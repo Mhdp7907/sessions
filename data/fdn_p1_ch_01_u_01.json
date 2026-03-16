@@ -1,0 +1,210 @@
+[
+  {
+    "question": "In an accounting context, what is a 'transaction' defined as?",
+    "answer": "It is a business performance of an act or an agreement."
+  },
+  {
+    "question": "In accounting, how is an 'event' defined?",
+    "answer": "It is a happening or a result that occurs as a consequence of one or more transactions."
+  },
+  {
+    "question": "What is the primary purpose of the accounting discipline?",
+    "answer": "To measure economic activities and develop useful information for the decision-making process."
+  },
+  {
+    "question": "According to the American Institute of Certified Public Accountants (1961), accounting is the art of recording, classifying, and summarising in terms of money, transactions and events of a financial character, and _____.",
+    "answer": "interpreting the result thereof"
+  },
+  {
+    "question": "The American Accounting Association's 1966 definition describes accounting as the process of identifying, measuring, and _____ economic information to permit informed judgements.",
+    "answer": "communicating"
+  },
+  {
+    "question": "What is the primary function of accounting as enumerated by the Accounting Principles Board (APB) of AICPA in 1970?",
+    "answer": "To provide quantitative, primarily financial, information about economic entities useful in making economic decisions."
+  },
+  {
+    "question": "What is the basic function of accounting, which involves documenting all business transactions of a financial character?",
+    "answer": "Recording."
+  },
+  {
+    "question": "In which book are business transactions first recorded?",
+    "answer": "The Journal, also known as a book of original entry."
+  },
+  {
+    "question": "What is the name of the accounting process concerned with the systematic analysis of recorded data to group transactions of a similar nature at one place?",
+    "answer": "Classifying."
+  },
+  {
+    "question": "What is the book containing classified accounting information, with separate account heads for different transaction types, called?",
+    "answer": "The Ledger."
+  },
+  {
+    "question": "Which procedural aspect of accounting involves the preparation and presentation of classified data in a manner useful to users?",
+    "answer": "Summarising."
+  },
+  {
+    "question": "The methodical classification of data presented in financial statements, such as grouping all fixed assets together, is known as _____.",
+    "answer": "Analysing"
+  },
+  {
+    "question": "What is the final function of accounting, concerned with explaining the meaning and significance of relationships established by data analysis?",
+    "answer": "Interpreting."
+  },
+  {
+    "question": "Which function of accounting involves the transmission of summarised, analysed, and interpreted information to end-users for decision-making?",
+    "answer": "Communicating."
+  },
+  {
+    "question": "The first two procedural stages of accounting (recording and classifying), along with preparing the trial balance, fall under what specific activity?",
+    "answer": "Book-keeping."
+  },
+  {
+    "question": "Who are considered the 'internal users' of accounting information?",
+    "answer": "The owners or management of the enterprise, such as the Board of Directors, Partners, and Managers."
+  },
+  {
+    "question": "Name three distinct groups of 'external users' of accounting information.",
+    "answer": "Investors, lenders, suppliers, government agencies, and customers."
+  },
+  {
+    "question": "In ancient India, Kautilya wrote a book which described how accounting records had to be maintained. What was this book called?",
+    "answer": "Arthashasthra."
+  },
+  {
+    "question": "Who is considered the author of the first book on double-entry book-keeping, published in Venice in 1494?",
+    "answer": "Luca Pacioli."
+  },
+  {
+    "question": "What was the name of Luca Pacioli's 1494 book that included knowledge of book-keeping?",
+    "answer": "Summa de Arithmetica, Geometria, Proportioni et Proportionalita."
+  },
+  {
+    "question": "The term 'Debit' (Dr.) used in accounting comes from the Italian word 'debito', which means what?",
+    "answer": "Owed to the proprietor."
+  },
+  {
+    "question": "The accounting term 'Credit' (Cr.) comes from the Italian 'credito', which is derived from the Latin 'credo', meaning what?",
+    "answer": "Trust or belief in the proprietor."
+  },
+  {
+    "question": "What fundamental principle of double-entry book-keeping did Luca Pacioli explain in his work?",
+    "answer": "All entries have to be double entries; if you make one creditor, you must make some debtor."
+  },
+  {
+    "question": "What was the oldest form of accounting, where stewards were employed by wealthy individuals to manage property and periodically render an account?",
+    "answer": "Stewardship Accounting."
+  },
+  {
+    "question": "The emergence of what type of business structure led to the development of financial accounting to safeguard investor interests?",
+    "answer": "Joint stock companies."
+  },
+  {
+    "question": "Which sub-field of accounting, a development of the 20th Century, is designed specifically to aid management decision-making?",
+    "answer": "Management Accounting."
+  },
+  {
+    "question": "Which emerging form of accounting aims to measure the social costs incurred and social benefits created by a business?",
+    "answer": "Social Responsibility Accounting."
+  },
+  {
+    "question": "Why is accounting considered a 'social science'?",
+    "answer": "Because it serves a social purpose and contributes to social progress by generating information for the social good."
+  },
+  {
+    "question": "What is the basic objective of accounting concerning the documentation of business transactions?",
+    "answer": "To systematically record the financial aspects of business transactions."
+  },
+  {
+    "question": "Which financial statement is prepared by an accountant to ascertain the results of business operations for a particular period?",
+    "answer": "The profit and loss account."
+  },
+  {
+    "question": "A businessman prepares a _____ to understand what the business owes (liabilities) and owns (assets) on a specific date.",
+    "answer": "Balance Sheet"
+  },
+  {
+    "question": "What is the primary role of accounting as the 'language of business'?",
+    "answer": "To communicate the financial results of an enterprise to various stakeholders."
+  },
+  {
+    "question": "By preparing a balance sheet, a business can get information regarding its ability to meet its liabilities in both the short run (liquidity) and the long run. What is the long-run ability to meet liabilities called?",
+    "answer": "Solvency position."
+  },
+  {
+    "question": "What is the 'Measurement' function of accounting?",
+    "answer": "It measures the past performance of the business entity and depicts its current financial position."
+  },
+  {
+    "question": "How does accounting help in 'Forecasting'?",
+    "answer": "It helps in forecasting future performance and financial position by using past data and analysing trends."
+  },
+  {
+    "question": "The accounting function of _____ provides relevant information to users to aid in rational decision-making.",
+    "answer": "Decision-making"
+  },
+  {
+    "question": "Which function of accounting involves assessing performance against targets and disclosing policies and contingent liabilities?",
+    "answer": "Comparison & Evaluation."
+  },
+  {
+    "question": "How does accounting perform a 'Control' function?",
+    "answer": "It identifies weaknesses in the operational system and provides feedback on the effectiveness of corrective measures."
+  },
+  {
+    "question": "What is book-keeping primarily concerned with?",
+    "answer": "The recording of financial data relating to business operations in a significant and orderly manner."
+  },
+  {
+    "question": "The end product of book-keeping procedures is the ____.",
+    "answer": "financial statements"
+  },
+  {
+    "question": "What is a primary objective of book-keeping regarding business transactions?",
+    "answer": "To create a complete and permanent record of all transactions in a systematic and logical manner."
+  },
+  {
+    "question": "While accounting is a broad subject concerned with summarising, analysing, and interpreting, book-keeping is primarily the _____ phase.",
+    "answer": "recording"
+  },
+  {
+    "question": "Which is considered the 'base for accounting': book-keeping or financial analysis?",
+    "answer": "Book-keeping."
+  },
+  {
+    "question": "Are financial statements prepared as part of the book-keeping process or the accounting process?",
+    "answer": "The accounting process, based on book-keeping records."
+  },
+  {
+    "question": "Can managerial decisions be taken with the help of book-keeping records alone?",
+    "answer": "No, management takes decisions based on accounting reports, which interpret book-keeping records."
+  },
+  {
+    "question": "How does book-keeping differ from accounting in terms of determining the financial position of a business?",
+    "answer": "Financial position cannot be ascertained from book-keeping records alone; it requires accounting reports."
+  },
+  {
+    "question": "Why is accounting often called the 'language of business'?",
+    "answer": "Because it is the medium used to communicate financial information about a business enterprise to facilitate decision-making."
+  },
+  {
+    "question": "According to the source, transactions and events must be measured in terms of _____ to be recorded in accounting.",
+    "answer": "money"
+  },
+  {
+    "question": "Is the inauguration of a new bank branch an event with financial character that would be recorded in the accounts?",
+    "answer": "No, it is an event without a direct financial character, unlike the business later conducted by the branch."
+  },
+  {
+    "question": "What did the changing social relationships and the separation of ownership from management in business lead to?",
+    "answer": "An increased importance and scope for accounting to serve a wider range of users beyond just the proprietor."
+  },
+  {
+    "question": "For which types of business entities is there no specific legislation regarding the maintenance of books of accounts in India?",
+    "answer": "Sole-proprietorship and partnership businesses."
+  },
+  {
+    "question": "What is the purpose of the 'Analysing' stage in the accounting procedure?",
+    "answer": "To methodically classify data from financial statements into a simplified form and establish relationships between items."
+  }
+]

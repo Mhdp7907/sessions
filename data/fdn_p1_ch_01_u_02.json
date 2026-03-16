@@ -1,0 +1,202 @@
+[
+    {
+        "question": "What is the primary purpose of 'Generally Accepted Accounting Principles' (GAAPs)?",
+        "answer": "To provide a uniform set of rules and a unified approach for preparing and presenting financial statements."
+    },
+    {
+        "question": "What are the basic assumptions and conditions that form the foundation upon which accountancy has been laid called?",
+        "answer": "Accounting concepts."
+    },
+    {
+        "question": "According to the source",
+        "answer": "accounting principles are a body of doctrines that serve as an explanation of current practices and a _____.\",guide for selection of conventions or procedures where alternatives exist"
+    },
+    {
+        "question": "How do 'accounting conventions' typically emerge?",
+        "answer": "They emerge from accounting practices that are commonly adopted by various organisations over a period of time."
+    },
+    {
+        "question": "What principle states that a business enterprise is a separate identity apart from its owner?",
+        "answer": "The Entity Concept."
+    },
+    {
+        "question": "Under the Entity Concept",
+        "answer": "how is the owner's investment of capital viewed by the enterprise?\",The enterprise is considered liable to the owner for the capital invested."
+    },
+    {
+        "question": "If a business owner withdraws money from the business for personal use",
+        "answer": "what is this transaction called and how is it recorded?\",It is called 'drawings' and it reduces the owner's capital account."
+    },
+    {
+        "question": "What is the core rule of the 'Money Measurement Concept'?",
+        "answer": "Only transactions that can be measured and expressed in terms of money are recorded in the books of accounts."
+    },
+    {
+        "question": "What is a major limitation of the Money Measurement Concept regarding non-monetary items?",
+        "answer": "It does not record material events or assets, such as employee skills, if they cannot be expressed in monetary terms."
+    },
+    {
+        "question": "What implicit assumption of the Money Measurement Concept can lead to a distorted view of a company's affairs",
+        "answer": "especially during inflation?\",It assumes that the purchasing power of money remains stable over time."
+    },
+    {
+        "question": "Which concept involves choosing a small",
+        "answer": "workable fraction of a business's infinite life to measure its performance and financial position?\",The Periodicity Concept."
+    },
+    {
+        "question": "What is the most common time frame chosen as an accounting period under the Periodicity Concept?",
+        "answer": "One year, typically from 1st April to 31st March of the following year."
+    },
+    {
+        "question": "The Periodicity Concept facilitates matching periodic _____ with _____ to determine correct business results.",
+        "answer": "revenues; expenses"
+    },
+    {
+        "question": "What does the 'Accrual Concept' state about when transactions and events should be recognised?",
+        "answer": "They should be recognised on a mercantile basis, meaning when they occur, not when cash is received or paid."
+    },
+    {
+        "question": "Under the Accrual Concept",
+        "answer": "if a business sells goods on credit, when is the revenue recognised?\",\"The revenue is recognised at the time of sale, even though cash has not yet been received."
+    },
+    {
+        "question": "According to the Accrual Concept",
+        "answer": "how is profit calculated?\",\"Profit is calculated as Revenue minus Expenses (Revenue – Expenses = Profit), regardless of cash flow timing."
+    },
+    {
+        "question": "If cash is paid for an expense before it is booked",
+        "answer": "what kind of account is created?\",An asset called Trade Advance."
+    },
+    {
+        "question": "If cash is received after revenue is booked",
+        "answer": "what kind of account is created?\",An asset called Trade Receivables."
+    },
+    {
+        "question": "What is the central idea of the 'Matching Concept'?",
+        "answer": "All expenses incurred to earn the revenue of a specific period should be recognised and matched with that revenue."
+    },
+    {
+        "question": "The Matching Concept",
+        "answer": "combined with the Accrual and Periodicity concepts, leads to the adjustment of items like _____ and _____ expenses.\",prepaid; outstanding"
+    },
+    {
+        "question": "According to the Matching Concept",
+        "answer": "if a company sells 8,000 units out of 10,000 purchased, the cost of which units should be treated as an expense?\",\"The cost of the 8,000 units that were sold."
+    },
+    {
+        "question": "What is the 'Going Concern' concept?",
+        "answer": "The assumption that an enterprise will continue its operations for the foreseeable future without needing to liquidate."
+    },
+    {
+        "question": "How does the Going Concern assumption affect the valuation of assets?",
+        "answer": "It justifies valuing assets at their historical cost, as they are kept for generating future benefits, not for immediate sale."
+    },
+    {
+        "question": "If an enterprise does not follow the Going Concern assumption",
+        "answer": "what must be disclosed in the financial statements?\",The basis on which the financial statements are prepared must be disclosed."
+    },
+    {
+        "question": "What does the 'Cost Concept' dictate about the valuation of an asset?",
+        "answer": "An asset should be valued and recorded on the basis of its historical or acquisition cost."
+    },
+    {
+        "question": "Why do accountants traditionally prefer the Cost Concept over other measurement bases like current or realisable value?",
+        "answer": "Because historical cost is highly objective and free from bias."
+    },
+    {
+        "question": "In an inflationary environment",
+        "answer": "what is a significant distortion caused by the Cost Concept?\",\"The acquisition cost loses its relevance, and the accounts may not reflect the true financial position."
+    },
+    {
+        "question": "Which concept states that any change in the value of an asset should only be recorded when the business realises it?",
+        "answer": "The Realisation Concept."
+    },
+    {
+        "question": "How does the Realisation Concept treat an unrealised increase in an asset's value?",
+        "answer": "The increase in value is ignored and not recorded until the change is materialised, typically through a sale."
+    },
+    {
+        "question": "What is the core principle of the 'Dual Aspect Concept'?",
+        "answer": "Every business transaction or event has two aspects that are recorded."
+    },
+    {
+        "question": "What is the basic accounting equation derived from the Dual Aspect Concept?",
+        "answer": "$Assets = Equity + Liabilities$."
+    },
+    {
+        "question": "How does the purchase of a new machine on credit affect the accounting equation?",
+        "answer": "It increases an asset (Machinery) and simultaneously increases a liability (Creditors)."
+    },
+    {
+        "question": "How does repaying a bank loan with cash affect the accounting equation?",
+        "answer": "It decreases an asset (Cash) and simultaneously decreases a liability (Bank Loan)."
+    },
+    {
+        "question": "The accounting equation can be expressed as: Equity + Long Term Liabilities = Fixed Assets + _____.",
+        "answer": "Working Capital (Current Assets – Current Liabilities)"
+    },
+    {
+        "question": "What principle advises accountants to provide for all possible losses but not to anticipate any future income?",
+        "answer": "The Conservatism (or Prudence) Concept."
+    },
+    {
+        "question": "When valuing current assets",
+        "answer": "the golden rule of 'cost or market price whichever is lower' originates from which accounting concept?\",The Conservatism Concept."
+    },
+    {
+        "question": "A potential criticism of the Conservatism Concept is that it may lead to the _____ of income and wealth.",
+        "answer": "understatement"
+    },
+    {
+        "question": "What is the primary goal of the 'Consistency' concept?",
+        "answer": "To achieve comparability of financial statements over time by following the same accounting policies from one period to another."
+    },
+    {
+        "question": "Under what circumstance can an enterprise change its accounting policy to comply with the law?",
+        "answer": "An accounting policy can be changed to comply with a provision of law."
+    },
+    {
+        "question": "Under what circumstance can an enterprise change its accounting policy to align with new standards?",
+        "answer": "An accounting policy can be changed to bring the books of accounts in accordance with an issued Accounting Standard."
+    },
+    {
+        "question": "The concept of consistency does not imply non-flexibility; an accounting policy can be changed if the new method will reflect a _____ and _____ picture.",
+        "answer": "true; fair"
+    },
+    {
+        "question": "What does the 'Materiality' principle permit?",
+        "answer": "It permits other accounting concepts to be ignored if the effect of doing so is not considered material or significant."
+    },
+    {
+        "question": "Why might a company choose to treat the full cost of a new calculator as an expense in the year of purchase",
+        "answer": "even if it will last for several years?\",\"Due to the Materiality principle, as the amount is insignificant and showing it as an asset would be more work than it is worth for decision-making."
+    },
+    {
+        "question": "The concept of Materiality is considered subjective because it depends on the _____",
+        "answer": "common sense, and discretion of the accountant.\",judgement"
+    },
+    {
+        "question": "What are the three fundamental accounting assumptions identified in the text?",
+        "answer": "Going Concern, Consistency, and Accrual."
+    },
+    {
+        "question": "If financial statements are prepared without any specific mention of the fundamental accounting assumptions",
+        "answer": "what is assumed?\",It is assumed that the fundamental assumptions have been followed in the preparation of the financial statements."
+    },
+    {
+        "question": "If a fundamental accounting assumption is NOT followed",
+        "answer": "what action must be taken?\",The fact that it has not been followed must be specifically disclosed."
+    },
+    {
+        "question": "What are the attributes that make the information provided in financial statements useful to users called?",
+        "answer": "Qualitative characteristics."
+    },
+    {
+        "question": "Which qualitative characteristic requires that financial information must be readily understandable by users with a reasonable knowledge of business?",
+        "answer": "Understandability."
+    },
+    {
+        "question": "List the four principal qualitative characteristics of financial statements mentioned in the text.",
+        "answer": "Understandability, relevance, reliability, and comparability."
+    }
+]

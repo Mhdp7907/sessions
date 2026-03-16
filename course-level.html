@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="bg-white">
+        <header class="absolute inset-x-0 top-0 z-50">
+            <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
+                <div class="flex lg:flex-1">
+                    <a href="#" class="-m-1.5 p-1.5">
+                        <span class="sr-only">Your Company</span>
+                        <img src="assets/logo.png" alt="" class="h-8 w-auto" />
+                    </a>
+                </div>
+            </nav>
+            <el-dialog>
+                <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+                    <div tabindex="0" class="fixed inset-0 focus:outline-none">
+                        <el-dialog-panel
+                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+                            <div class="flex items-center justify-between">
+                                <a href="#" class="-m-1.5 p-1.5">
+                                    <span class="sr-only">Your Company</span>
+                                    <img src="assets/logo.png" alt="" class="h-16 w-auto" />
+                                </a>
+                            </div>
+                        </el-dialog-panel>
+                    </div>
+                </dialog>
+            </el-dialog>
+        </header>
+    </div>
+
+    <div class="card-container pt-32 pb-12 px-4 sm:px-6 lg:px-8 lg:pb-16 lg:pt-40" id="cardContainer">
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const params = new URLSearchParams(window.location.search);
+
+            const level = params.get("level");
+
+            let jsonFile = "";
+
+            if (level === "fdn") {
+                jsonFile = "data/subject-fdn.json";
+            } else if (level === "inter") {
+                jsonFile = "data/subject-inter.json";
+            } else if (level === "final") {
+                jsonFile = "data/subject-final.json";
+            } else {
+                jsonFile = "data/subject-fdn.json"; // default
+            }
+
+            const container = document.getElementById("cardContainer");
+
+            fetch(jsonFile)
+                .then(response => response.json())
+                .then(data => {
+                    data.forEach(paper => {
+                        // Create card
+                        const card = document.createElement("a");
+                        card.classList.add("level-card");
+                        // Add link
+                        card.href = paper.link;//comes from json
+
+                        if (paper.active) {
+                            card.classList.add("active");
+                        }
+
+                        // Icon box
+                        const iconBox = document.createElement("div");
+                        iconBox.classList.add("icon-box");
+
+                        const icon = document.createElement("i");
+                        icon.className = `fas ${paper.icon}`;
+
+                        iconBox.appendChild(icon);
+
+                        // Title
+                        const heading = document.createElement("h2");
+                        heading.textContent = paper.title;
+
+                        // Append elements
+                        card.appendChild(iconBox);
+                        card.appendChild(heading);
+                        container.appendChild(card);
+                    });
+                })
+                .catch(error => console.error("Error loading JSON:", error));
+        });
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+</body>
+
+</html>

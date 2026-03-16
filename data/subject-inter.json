@@ -1,0 +1,50 @@
+[
+    {
+        "title": "Paper-1: Advanced Accounting",
+        "icon": "fa-graduation-cap",
+        "active": true,
+        "link": "chapters.html?paper=inter-p1"
+    },
+    {
+        "title": "Paper-2: Corporate and Other Laws",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=inter-p2"
+    },
+    {
+        "title": "Paper-3A: Income-tax Law",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=inter-p3"
+    },
+    {
+        "title": "Paper-3B: Goods and Services Tax",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=inter-p4"
+    },
+    {
+        "title": "Paper-4: Cost and Management Accounting",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=inter-p5"
+    },
+    {
+        "title": "Paper-5: Auditing and Ethics",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=inter-p6"
+    },
+    {
+        "title": "Paper-6A: Financial Management",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=inter-p7"
+    },
+    {
+        "title": "Paper-6B: Strategic Management",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=inter-p8"
+    }
+]

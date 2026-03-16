@@ -1,0 +1,32 @@
+[
+    {
+        "title": "Paper-1: Financial Reporting",
+        "icon": "fa-graduation-cap",
+        "active": true,
+        "link": "chapters.html?paper=final-p1"
+    },
+    {
+        "title": "Paper-2: Advanced Financial Management",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=final-p2"
+    },
+    {
+        "title": "Paper-3: Advanced Auditing, Assurance and Professional Ethics",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=final-p3"
+    },
+    {
+        "title": "Paper-4: Direct Tax Laws & International Taxation",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=final-p4"
+    },
+    {
+        "title": "Paper-5: Indirect Tax Laws",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=final-p5"
+    }
+]

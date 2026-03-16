@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flashcards</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at left, #1e3a8a, #0f172a 50%),
+                radial-gradient(circle at right, #166534, transparent 60%);
+            background-blend-mode: screen;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .flashcard-app {
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .top-hint {
+            opacity: 0.7;
+            margin-bottom: 20px;
+            font-size: clamp(12px, 2vw, 14px);
+        }
+
+        .card-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Navigation Buttons */
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: white;
+            font-size: clamp(18px, 3vw, 24px);
+            width: clamp(40px, 6vw, 52px);
+            height: clamp(40px, 6vw, 52px);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .card-wrapper {
+            perspective: 1200px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .flashcard {
+            width: 100%;
+            aspect-ratio: 3 / 3;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            background: #1f2937;
+            padding: clamp(20px, 4vw, 40px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            backface-visibility: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-front {
+            font-size: clamp(14px, 3vw, 24px);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            font-size: clamp(14px, 3vw, 22px);
+            background: #111827;
+        }
+
+        .see-answer {
+            position: absolute;
+            bottom: 14px;
+            opacity: 0.5;
+            font-size: clamp(12px, 2.5vw, 14px);
+        }
+
+        .bottom-bar {
+            margin-top: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #3b82f6;
+            transition: width 0.3s;
+        }
+
+        .card-count {
+            font-size: clamp(12px, 2.5vw, 14px);
+            opacity: 0.8;
+            white-space: nowrap;
+        }
+
+        .download-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: clamp(16px, 3vw, 18px);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="flashcard-app">
+
+        <div class="top-hint">Press <b>Space</b> to flip, ← / → to navigate</div>
+
+        <div class="card-stage">
+            <button id="prevBtn" class="nav-btn left">←</button>
+
+            <div class="card-wrapper">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-face card-front">
+                        <p id="questionText"></p>
+                        <span class="see-answer">See answer</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <p id="answerText"></p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="nextBtn" class="nav-btn right">→</button>
+        </div>
+
+        <div class="bottom-bar">
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="card-count" id="cardCount">1 / 1 cards</div>
+            <button class="download-btn">⬇</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const paper = params.get("paper") || "fdn_p1_ch_01_u_01";
+
+            const flashcard = document.getElementById("flashcard");
+            const questionText = document.getElementById("questionText");
+            const answerText = document.getElementById("answerText");
+            const progressFill = document.getElementById("progressFill");
+            const cardCount = document.getElementById("cardCount");
+
+            const prevBtn = document.getElementById("prevBtn");
+            const nextBtn = document.getElementById("nextBtn");
+
+            let cards = [];
+            let currentIndex = 0;
+
+            fetch(`data/${paper}.json`)
+                .then(res => res.json())
+                .then(data => {
+                    cards = data;
+                    updateCard();
+                });
+
+            function updateCard() {
+                const card = cards[currentIndex];
+                questionText.textContent = card.question;
+                answerText.textContent = card.answer;
+                flashcard.classList.remove("flipped");
+
+                progressFill.style.width = `${((currentIndex + 1) / cards.length) * 100}%`;
+                cardCount.textContent = `${currentIndex + 1} / ${cards.length} cards`;
+            }
+
+            function nextCard() {
+                if (currentIndex < cards.length - 1) {
+                    currentIndex++;
+                    updateCard();
+                }
+            }
+
+            function prevCard() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateCard();
+                }
+            }
+
+            function flipCard() {
+                flashcard.classList.toggle("flipped");
+            }
+
+            nextBtn.addEventListener("click", nextCard);
+            prevBtn.addEventListener("click", prevCard);
+            flashcard.addEventListener("click", flipCard);
+
+            document.addEventListener("keydown", e => {
+                if (e.code === "Space") flipCard();
+                if (e.code === "ArrowRight") nextCard();
+                if (e.code === "ArrowLeft") prevCard();
+            });
+        });
+
+    </script>
+</body>
+
+</html>

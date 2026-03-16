@@ -1,0 +1,224 @@
+{
+    "grandparent": "Meaning and Scope of Accounting",
+    "children": [
+        {
+            "parent": "Meaning of Accounting",
+            "children": [
+                {
+                    "child": "Recording of transactions"
+                },
+                {
+                    "child": "Classifying transactions"
+                },
+                {
+                    "child": "Summarizing in a significant manner"
+                },
+                {
+                    "child": "Analyzing and interpreting results"
+                },
+                {
+                    "child": "Communicating results"
+                }
+            ]
+        },
+        {
+            "parent": "Evolution of Accounting",
+            "children": [
+                {
+                    "child": "Stewardship Accounting",
+                    "children": [
+                        {
+                            "grandchild": "Managing the wealth"
+                        },
+                        {
+                            "grandchild": "Effectiveness of management"
+                        },
+                        {
+                            "grandchild": "Financial Reporting"
+                        },
+                        {
+                            "grandchild": "Social Audit"
+                        },
+                        {
+                            "grandchild": "Human Resource"
+                        },
+                        {
+                            "grandchild": "Environmental"
+                        }
+                    ]
+                },
+                {
+                    "child": "Financial Accounting"
+                }
+            ]
+        },
+        {
+            "parent": "Objectives of Accounting",
+            "children": [
+                {
+                    "child": "Systematic recording"
+                },
+                {
+                    "child": "Ascertainment of result (Profit/Loss)"
+                },
+                {
+                    "child": "Ascertainment of financial position"
+                },
+                {
+                    "child": "Providing information to users"
+                },
+                {
+                    "child": "Preventing and detecting fraud"
+                }
+            ]
+        },
+        {
+            "parent": "Functions of Accounting",
+            "children": [
+                {
+                    "child": "Measurement"
+                },
+                {
+                    "child": "Forecasting"
+                },
+                {
+                    "child": "Decision-making"
+                },
+                {
+                    "child": "Comparison/Evaluation"
+                },
+                {
+                    "child": "Control"
+                },
+                {
+                    "child": "Government Regulation"
+                }
+            ]
+        },
+        {
+            "parent": "Sub-fields of Accounting",
+            "children": [
+                {
+                    "child": "Financial Accounting"
+                },
+                {
+                    "child": "Management Accounting"
+                },
+                {
+                    "child": "Cost Accounting"
+                },
+                {
+                    "child": "Social Responsibility Accounting"
+                },
+                {
+                    "child": "Human Resource Accounting"
+                }
+            ]
+        },
+        {
+            "parent": "Users of Accounting Information",
+            "children": [
+                {
+                    "child": "Internal Users",
+                    "children": [
+                        {
+                            "grandchild": "Management"
+                        },
+                        {
+                            "grandchild": "Owners"
+                        }
+                    ]
+                },
+                {
+                    "child": "External Users",
+                    "children": [
+                        {
+                            "grandchild": "Investors"
+                        },
+                        {
+                            "grandchild": "Employees"
+                        },
+                        {
+                            "grandchild": "Lenders"
+                        },
+                        {
+                            "grandchild": "Suppliers/Creditors"
+                        },
+                        {
+                            "grandchild": "Government"
+                        },
+                        {
+                            "grandchild": "Customers"
+                        },
+                        {
+                            "grandchild": "Public"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "parent": "Relationship with Other Disciplines",
+            "children": [
+                {
+                    "child": "Economics"
+                },
+                {
+                    "child": "Statistics"
+                },
+                {
+                    "child": "Mathematics"
+                },
+                {
+                    "child": "Law"
+                },
+                {
+                    "child": "Management"
+                }
+            ]
+        },
+        {
+            "parent": "Limitations of Accounting",
+            "children": [
+                {
+                    "child": "Expressed in terms of money"
+                },
+                {
+                    "child": "Historical facts"
+                },
+                {
+                    "child": "Impact of inflation"
+                },
+                {
+                    "child": "Accounting policies"
+                },
+                {
+                    "child": "Personal judgment/bias"
+                }
+            ]
+        },
+        {
+            "parent": "Role of Accountant",
+            "children": [
+                {
+                    "child": "Maintenance of books"
+                },
+                {
+                    "child": "Statutory Audit"
+                },
+                {
+                    "child": "Internal Audit"
+                },
+                {
+                    "child": "Taxation"
+                },
+                {
+                    "child": "Management Consultancy"
+                },
+                {
+                    "child": "Financial Advisory"
+                }
+            ]
+        }
+    ]
+}

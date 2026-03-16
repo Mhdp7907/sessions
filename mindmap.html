@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revision Mindmap</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+
+        .node circle {
+            fill: #fff;
+            stroke: steelblue;
+            stroke-width: 3px;
+            cursor: pointer;
+        }
+
+        .node text {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .link {
+            fill: none;
+            stroke: #ccc;
+            stroke-width: 2px;
+        }
+
+        #canvas {
+            width: 100vw;
+            height: 100vh;
+            cursor: grab;
+        }
+
+        #canvas:active {
+            cursor: grabbing;
+        }
+
+        .controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Update these inside your existing <style> tag */
+        .node text {
+            font-size: 14px;
+            font-weight: 500;
+            paint-order: stroke;
+            stroke: #ffffff;
+            stroke-width: 3px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Responsive font sizes */
+        @media (max-width: 600px) {
+            .node text {
+                font-size: 10px;
+            }
+
+            .controls h3 {
+                font-size: 1rem;
+            }
+        }
+
+        .controls {
+            max-width: 80%;
+            pointer-events: none;
+            /* Allows clicking through the overlay */
+        }
+
+        .controls h3,
+        .controls small {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="controls">
+        <h3 id="title">Loading Mindmap...</h3>
+        <small>Scroll to Zoom | Drag to Pan | Click Nodes to Expand</small>
+    </div>
+    <svg id="canvas"></svg>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const paperFile = "mindmapdata/" + urlParams.get('paper') + ".json" || 'mindmapdata/fdn_p1_ch_01_u_01.json';
+
+        const svg = d3.select("#canvas")
+            .attr("width", "100%")
+            .attr("height", "100%");
+
+        const g = svg.append("g");
+
+        // 1. Zoom and Pan configuration
+        const zoom = d3.zoom()
+            .scaleExtent([0.1, 3])
+            .on("zoom", (event) => {
+                g.attr("transform", event.transform);
+            });
+
+        svg.call(zoom);
+
+        // 2. Responsive spacing
+        const isMobile = window.innerWidth < 600;
+        const tree = d3.tree().nodeSize([isMobile ? 30 : 40, isMobile ? 160 : 250]);
+        let root, i = 0;
+
+        d3.json(paperFile).then(data => {
+            document.getElementById('title').innerText = data.grandparent;
+
+            const formattedData = {
+                name: data.grandparent,
+                children: data.children.map(p => ({
+                    name: p.parent,
+                    children: p.children ? p.children.map(c => ({
+                        name: c.child || c.name,
+                        children: c.children ? c.children.map(gc => ({
+                            name: gc.grandchild || gc.name
+                        })) : null
+                    })) : null
+                }))
+            };
+
+            root = d3.hierarchy(formattedData, d => d.children);
+
+            // 3. Center logic
+            root.x0 = 0;
+            root.y0 = 0;
+
+            // Collapse level 2 onwards for better initial UX
+            if (root.children) {
+                root.children.forEach(collapse);
+            }
+
+            update(root);
+            centerNode(root); // Initial center
+        }).catch(err => {
+            document.getElementById('title').innerText = "File not found.";
+        });
+
+        function update(source) {
+            const nodes = tree(root).descendants();
+            const links = tree(root).links();
+
+            nodes.forEach(d => d.y = d.depth * (isMobile ? 180 : 250));
+
+            const node = g.selectAll('g.node')
+                .data(nodes, d => d.id || (d.id = ++i));
+
+            const nodeEnter = node.enter().append('g')
+                .attr('class', 'node')
+                .attr("transform", d => `translate(${source.y0},${source.x0})`)
+                .on('click', (event, d) => {
+                    if (d.children) {
+                        d._children = d.children;
+                        d.children = null;
+                    } else {
+                        d.children = d._children;
+                        d._children = null;
+                    }
+                    update(d);
+                });
+
+            nodeEnter.append('circle').attr('r', 1e-6)
+                .style("fill", d => d._children ? "lightsteelblue" : "#fff");
+
+            nodeEnter.append('text')
+                .attr("dy", ".35em")
+                .attr("x", d => d.children || d._children ? -13 : 13)
+                .attr("text-anchor", d => d.children || d._children ? "end" : "start")
+                .text(d => d.data.name);
+
+            const nodeUpdate = nodeEnter.merge(node);
+
+            nodeUpdate.transition().duration(500)
+                .attr("transform", d => `translate(${d.y},${d.x})`);
+
+            nodeUpdate.select('circle')
+                .attr('r', isMobile ? 6 : 8)
+                .style("fill", d => d._children ? "lightsteelblue" : "#fff");
+
+            const nodeExit = node.exit().transition().duration(500)
+                .attr("transform", d => `translate(${source.y},${source.x})`)
+                .remove();
+
+            const link = g.selectAll('path.link')
+                .data(links, d => d.target.id);
+
+            const linkEnter = link.enter().insert('path', "g")
+                .attr('class', 'link')
+                .attr('d', d => {
+                    const o = { x: source.x0, y: source.y0 };
+                    return diagonal(o, o);
+                });
+
+            const linkUpdate = linkEnter.merge(link);
+            linkUpdate.transition().duration(500)
+                .attr('d', d => diagonal(d.source, d.target));
+
+            link.exit().transition().duration(500)
+                .attr('d', d => {
+                    const o = { x: source.x, y: source.y };
+                    return diagonal(o, o);
+                }).remove();
+
+            nodes.forEach(d => { d.x0 = d.x; d.y0 = d.y; });
+        }
+
+        // 4. Function to center the root node in the screen
+        function centerNode(source) {
+            const t = d3.zoomTransform(svg.node());
+            let x = window.innerWidth / 3; // Offset to the left to give space for branches
+            let y = window.innerHeight / 2;
+
+            svg.transition().duration(750).call(
+                zoom.transform,
+                d3.zoomIdentity.translate(x, y).scale(isMobile ? 0.7 : 1)
+            );
+        }
+
+        function diagonal(s, d) {
+            return `M ${s.y} ${s.x} C ${(s.y + d.y) / 2} ${s.x}, ${(s.y + d.y) / 2} ${d.x}, ${d.y} ${d.x}`;
+        }
+
+        function collapse(d) {
+            if (d.children) {
+                d._children = d.children;
+                d._children.forEach(collapse);
+                d.children = null;
+            }
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            centerNode(root);
+        });
+    </script>
+</body>
+
+</html>

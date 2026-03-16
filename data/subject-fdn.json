@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Paper-1: Accounting",
+        "icon": "fa-graduation-cap",
+        "active": true,
+        "link": "chapters.html?paper=fdn-p1"
+    },
+    {
+        "title": "Paper-2: Business Laws",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=fdn-p2"
+    },
+    {
+        "title": "Paper-3: Quantitative Aptitude",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=fdn-p3"
+    },
+    {
+        "title": "Paper-4: Business Economics",
+        "icon": "fa-graduation-cap",
+        "active": false,
+        "link": "chapters.html?paper=fdn-p4"
+    }
+]

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        .modal-cards {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            width: 150px;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-white">
+        <header class="absolute inset-x-0 top-0 z-50">
+            <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
+                <div class="flex lg:flex-1">
+                    <a href="#" class="-m-1.5 p-1.5">
+                        <span class="sr-only">Your Company</span>
+                        <img src="assets/logo.png" alt="" class="h-8 w-auto" />
+                    </a>
+                </div>
+            </nav>
+            <el-dialog>
+                <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+                    <div tabindex="0" class="fixed inset-0 focus:outline-none">
+                        <el-dialog-panel
+                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+                            <div class="flex items-center justify-between">
+                                <a href="#" class="-m-1.5 p-1.5">
+                                    <span class="sr-only">Your Company</span>
+                                    <img src="assets/logo.png" alt="" class="h-16 w-auto" />
+                                </a>
+                            </div>
+                        </el-dialog-panel>
+                    </div>
+                </dialog>
+            </el-dialog>
+        </header>
+    </div>
+
+    <div class="card-container pt-32 pb-12 px-4 sm:px-6 lg:px-8 lg:pb-16 lg:pt-40" id="cardContainer">
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="chapterModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl w-[90%] max-w-lg p-6 relative">
+
+            <button id="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-black">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <h2 class="text-center pt-5" style="font-weight: 500;font-size: 18px;">How you want to revise?</h2>
+
+            <div class="flex justify-center items-center gap-4 pb-5 mt-4">
+                <a id="flashcardsLink" class="modal-cards">
+                    <img style="height: 65px;width: 65px;" src="assets/flash-card.png" alt="">
+                    <h4>Flashcards</h4>
+                </a>
+                <a id="mindmapLink" class="modal-cards">
+                    <img style="height: 65px;width: 65px;" src="assets/mindmap.png" alt="">
+                    <h4>Mindmap</h4>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const paper = params.get("paper");
+
+            const container = document.getElementById("cardContainer");
+
+            const modal = document.getElementById("chapterModal");
+            const flashcardsLink = document.getElementById("flashcardsLink");
+            const mindmapLink = document.getElementById("mindmapLink");
+            const closeModal = document.getElementById("closeModal");
+
+            fetch("data/chapters.json")
+                .then(response => response.json())
+                .then(data => {
+                    const papersObject = data[0];
+
+                    if (!papersObject[paper]) {
+                        container.innerHTML = "<p>No chapters found for this paper.</p>";
+                        return;
+                    }
+
+                    const chapters = papersObject[paper].chapters;
+
+                    chapters.forEach((chapterName, index) => {
+                        const card = document.createElement("a");
+                        const sub_div = document.createElement("div");
+                        card.classList.add("level-card");
+
+                        const iconBox = document.createElement("div");
+                        iconBox.classList.add("icon-box");
+
+                        const icon = document.createElement("i");
+                        icon.className = "fas fa-book-open";
+
+                        iconBox.appendChild(icon);
+
+                        const chapter_num = document.createElement("h3");
+                        chapter_num.textContent = chapterName.split(":")[0];
+                        chapter_num.classList.add("chapter-number");
+
+                        const chapter_name = document.createElement("h3");
+                        chapter_name.textContent = chapterName.split(":")[1];
+                        chapter_name.classList.add("chapter-head");
+
+                        card.appendChild(iconBox);
+                        card.appendChild(sub_div);
+                        sub_div.appendChild(chapter_num);
+                        sub_div.appendChild(chapter_name);
+                        container.appendChild(card);
+                    });
+                });
+
+            // ✅ Event delegation AFTER container exists
+            container.addEventListener("click", (e) => {
+                const card = e.target.closest(".level-card");
+                if (!card) return;
+
+                e.preventDefault();
+
+                const chapterTitle = card.querySelector(".chapter-head").textContent;
+                const chapterNumber = card.querySelector(".chapter-number").textContent.replace(" ", "_").replace("-","_").toLowerCase();
+
+                flashcardsLink.href = `flashcards.html?paper=${paper.replace("-","_")}_${chapterNumber.replace("-","_")}`;
+                mindmapLink.href = `mindmap.html?paper=${paper.replace("-","_")}_${chapterNumber.replace("-","_")}`;
+
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            });
+
+            closeModal.addEventListener("click", () => {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            });
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                }
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+</body>
+
+</html>
